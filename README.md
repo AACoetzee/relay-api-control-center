@@ -1,6 +1,6 @@
 # Relay API Control Center
 
-Relay is a full-stack API integration demo built for an API Solutions Engineer interview. It shows how a partner order moves through authentication, validation, idempotency, payload transformation, downstream delivery, failure handling, observability, and replay.
+Relay is a full-stack API integration demo built for an API Solutions Engineer. It shows how a partner order moves through authentication, validation, idempotency, payload transformation, downstream delivery, failure handling, observability, and replay.
 
 It uses only the Node.js standard library, so there are no dependencies to install.
 
