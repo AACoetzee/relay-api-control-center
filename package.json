@@ -1,0 +1,10 @@
+{
+  "name": "relay-api-control-center",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A full-stack API integration demo for Solutions Engineer interviews",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  }
+}

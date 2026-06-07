@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Relay | API Control Center</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header>
+      <div class="brand"><span>R</span> Relay</div>
+      <div class="environment"><i></i> Sandbox environment</div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Integration operations</p>
+          <h1>Order pipeline</h1>
+          <p class="subtitle">Monitor, debug, and replay every partner API request.</p>
+        </div>
+        <div class="actions">
+          <button class="secondary" id="send-failure">Simulate outage</button>
+          <button class="primary" id="send-order">Send test order</button>
+        </div>
+      </section>
+
+      <section class="metrics">
+        <article><span>Total requests</span><strong id="total">0</strong><small>All-time sandbox traffic</small></article>
+        <article><span>Delivered</span><strong id="delivered">0</strong><small class="good">Accepted downstream</small></article>
+        <article><span>Needs attention</span><strong id="failed">0</strong><small class="bad">Ready for replay</small></article>
+        <article><span>Success rate</span><strong id="rate">100%</strong><small>Delivery reliability</small></article>
+      </section>
+
+      <section class="panel">
+        <div class="panel-heading">
+          <div>
+            <h2>Request log</h2>
+            <p>Latest partner and webhook activity</p>
+          </div>
+          <button class="icon-button" id="refresh" aria-label="Refresh">↻</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Status</th><th>Event</th><th>Order</th><th>Attempts</th><th>Received</th><th></th></tr></thead>
+            <tbody id="events"></tbody>
+          </table>
+          <div class="empty" id="empty">
+            <div class="empty-icon">↗</div>
+            <h3>No requests yet</h3>
+            <p>Send a test order to watch the pipeline work.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <dialog id="details">
+      <div class="modal-heading">
+        <div><p class="eyebrow">Request inspector</p><h2 id="detail-title">Event details</h2></div>
+        <button class="icon-button" id="close">×</button>
+      </div>
+      <div class="tabs"><button class="active" data-tab="input">Partner input</button><button data-tab="transformed">Transformed payload</button><button data-tab="response">Provider response</button></div>
+      <pre id="payload"></pre>
+    </dialog>
+
+    <div class="toast" id="toast"></div>
+    <script src="/app.js"></script>
+  </body>
+</html>
